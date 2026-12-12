@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>৯ম-১০ম বিজ্ঞান ৭ম অধ্যায় (পাঠ-৭.১.১ ও ৭.১.২), টেস্ট: ০২</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        body{font-family:sans-serif;background:#f4f7f6;padding:15px;margin:0;user-select:none;}
+        .card{background:white;padding:20px;border-radius:12px;max-width:500px;margin:10px auto;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+        .timer{position:fixed;top:0;left:0;width:100%;background:red;color:white;text-align:center;padding:8px;z-index:100;font-weight:bold;}
+        .opt{display:block;padding:12px;background:#f0f0f0;margin:8px 0;border-radius:8px;cursor:pointer;border:1px solid #ddd;}
+        input[type="radio"]{margin-right:10px;}
+        button{width:100%;padding:12px;background:#27ae60;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer;}
+        .info-p { margin: 5px 0; font-size: 15px; }
+        #exam-box { display:none; margin-top:50px; }
+        .stim-box { background: #f9f9f9; padding: 10px; border-left: 4px solid #3498db; margin-bottom: 10px; font-style: italic; color: #555; }
+        mjx-utext { font-family: 'Segoe UI', Tahoma, sans-serif !important; font-style: normal !important; display: inline !important; direction: ltr !important; }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="card" id="preview-box">
+            <h2 style="text-align:center; color:#2c3e50;">৯ম-১০ম বিজ্ঞান ৭ম অধ্যায় (পাঠ-৭.১.১ ও ৭.১.২), টেস্ট: ০২</h2>
+            <hr>
+            <p class="info-p"><b>বিষয়:</b> বিজ্ঞান </p>
+            <p class="info-p"><b>অধ্যায়:</b> ৭ম(৭.১.২ ও ৭.১.২)</p>
+            <p class="info-p"><b>মোট প্রশ্ন:</b> 30টি</p>
+            <p class="info-p"><b>সময়:</b> 30 মিনিট</p>
+            <p class="info-p"><b>পরীক্ষার্থী:</b> <span id="uName"></span> (ID: <span id="uIdDisplay"></span>)</p>
+            <br>
+            <button onclick="startExam()">পরিক্ষা শুরু করুন</button>
+        </div>
+        <div id="exam-box">
+            <div class="timer" id="t">সময় বাকি: --:--</div>
+            <div id="q-list"></div>
+            <div class="card"><button id="submitBtn" onclick="submitQuiz()">জমা দিন</button></div>
+        </div>
+    </div>
+    <script>
+        
+        var firebaseConfig = {
+            apiKey: "AIzaSyBmCTx0ytWLW6YPeAbUHGEixFOehynuEco",
+            databaseURL: "https://quiz-storage-d8707-default-rtdb.firebaseio.com",
+            projectId: "quiz-storage-d8707"
+        };
+        if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+        var db = firebase.database();
+    
+        var questions = [{"stim":"","ques":"অ্যামোনিয়াম নাইট্রেটের সংকেত কোনটি?","img":"","o1":"$(NH_4 ) _2 SO_4$","o2":"$NH_4 NO_3$","o3":"$(NH_4 ) _3 PO_4$","o4":"$H_3 PO_4$","ans":"খ"},{"stim":"","ques":"সৌর প্যানেলে তৈরি সৌরবিদ্যুৎ সংরক্ষণের ব্যাটারি বা আইপিএস (IPS)-এর ব্যাটারির অত্যাবশ্যকীয় উপাদান কোনটি?","img":"","o1":"নাইট্রিক এসিড","o2":"সালফিউরিক এসিড","o3":"হাইড্রোক্লোরিক এসিড","o4":"ফসফরিক এসিড","ans":"খ"},{"stim":"","ques":"সালফিউরিক এসিডের সংকেত কোনটি?","img":"","o1":"$HNO_3$","o2":"$HCl$","o3":"$H_2 SO_4$","o4":"$H_2 CO_3$","ans":"গ"},{"stim":"","ques":"দুর্বল এসিডের সংকেত কোনগুলো?  <br>  i. $CH_3 COOH$  <br>  ii. $C_6 H_8 O_7$  <br>  iii. $H_2 CO_3$  <br>  নিচের কোনটি সঠিক?","img":"","o1":"i ও ii","o2":"i ও iii","o3":"ii ও iii","o4":"i, ii ও iii","ans":"ঘ"},{"stim":"নিচের উদ্দীপকের আলোকে (5 ও 6) নং প্রশ্নের উত্তর দাও:   <br>  অষ্টম শ্রেণিতে জৈব এসিডের নাম জানার পর নবম শ্রেণিতে উঠে নাবিল জানতে পারল, কিছু এসিড আছে যারা জৈব এসিড না হয়েও দুর্বল এসিডের মতো আচরণ করে।","ques":"নাবিলের জানা বিশেষ এসিডটি নিচের কোনটি?","img":"","o1":"$HCl$","o2":"$H2 CO_3$","o3":"$HNO_3$","o4":"$H_2 SO_4$","ans":"খ"},{"stim":"","ques":"উক্ত এসিডটির ক্ষেত্রে নিচের কোনটি প্রযোজ্য?","img":"","o1":"পানিতে পুরোপুরি বিয়োজিত হয়","o2":"সবগুলো অণু $H^+$ তৈরি করে","o3":"পানিতে আংশিকভাবে বিয়োজিত হয়","o4":"এটি একটি শক্তিশালী এসিড","ans":"গ"},{"stim":"","ques":"অ্যামোনিয়াম সালফেটের সংকেত কোনটি?","img":"","o1":"$NH_4 NO_3$","o2":"$(NH_4 )_2 SO_4$","o3":"$(NH_4 )_3 PO_4$","o4":"$CH_3 COOH$","ans":"খ"},{"stim":"","ques":"অ্যামোনিয়াম ফসফেটের সংকেত কোনটি?","img":"","o1":"$NH_4 NO_3$","o2":"$(NH_4 )_2 SO_4$","o3":"$(NH_4 )_3 PO_4$","o4":"$H_2 SO_4$","ans":"গ"},{"stim":"","ques":"নাইট্রিক এসিডের সংকেত কোনটি?","img":"","o1":"$H_2 SO_4$","o2":"$HNO_3$","o3":"$HCl$","o4":"$CH_3 COOH$","ans":"খ"},{"stim":"","ques":"সালফিউরিক এসিড অত্যাবশ্যকীয় উপাদান হিসেবে ব্যবহৃত হয়—  <br>  i. সৌর প্যানেলে তৈরি সৌরবিদ্যুৎ সংরক্ষণের ব্যাটারিতে  <br>  ii. বাসাবাড়িতে আইপিএস চালানোর ব্যাটারিতে  <br>  iii. গাড়িতে ব্যবহৃত ব্যাটারিতে  <br>  নিচের কোনটি সঠিক?","img":"","o1":"i ও ii","o2":"i ও iii","o3":"ii ও iii","o4":"i, ii ও iii","ans":"ঘ"},{"stim":"","ques":"ফসল উৎপাদনের জন্য অতি প্রয়োজনীয় জিনিস কোনটি?","img":"","o1":"ভিনেগার","o2":"সার","o3":"বেকিং সোডা","o4":"ঘোল","ans":"খ"},{"stim":"","ques":"হাইড্রোক্লোরিক এসিডের সংকেত কোনটি?","img":"","o1":"$HCl$","o2":"$HNO_3$","o3":"$H_2 SO_4$","o4":"$C_6 HOO_7$","ans":"ক"},{"stim":"","ques":"কোমল পানীয়গুলো অপদ্রব্যায় কী ধরনের হয়?","img":"","o1":"ক্ষারীয়","o2":"নিরপেক্ষ","o3":"এসিডিক","o4":"লবণাক্ত","ans":"গ"},{"stim":"নিচের উদ্দীপকের আলোকে (14 ও 15) নং প্রশ্নের উত্তর দাও:   <br>  নিচের ছকটি লক্ষ করো এবং প্রশ্নগুলোর উত্তর দাও:  <br>  গ্রুপ-ক: এসিটিক এসিড, সাইট্রিক এসিড, অক্সালিক এসিড  <br>  গ্রুপ-খ: সালফিউরিক এসিড, নাইট্রিক এসিড, হাইড্রোক্লোরিক এসিড","ques":"গ্রুপ-ক এর এসিডগুলোর সাধারণ বৈশিষ্ট্য কোনটি?","img":"","o1":"পানিতে পুরোপুরি বিয়োজিত হয়","o2":"যতগুলো অণু থাকে সবগুলোই বিয়োজিত হয়","o3":"পানিতে আংশিকভাবে বিয়োজিত হয়","o4":"এগুলো শক্তিশালী এসিড","ans":"গ"},{"stim":"","ques":"গ্রুপ-খ এর এসিডগুলোকে কী ধরনের এসিড বলা হয়?","img":"","o1":"দুর্বল এসিড","o2":"জৈব এসিড","o3":"শক্তিশালী এসিড","o4":"আংশিক বিয়োজিত এসিড","ans":"গ"},{"stim":"","ques":"নিচের কোনটি একটি দুর্বল এসিড?","img":"","o1":"সালফিউরিক এসিড","o2":"নাইট্রিক এসিড","o3":"এসিটিক এসিড","o4":"হাইড্রোক্লোরিক এসিড","ans":"গ"},{"stim":"","ques":"কার্বোনিক এসিডের ক্ষেত্রে সঠিক তথ্য হলো—  <br>  i. এটি একটি জৈব এসিড  <br>  ii. এটি একটি দুর্বল এসিড  <br>  iii. পানিতে আংশিকভাবে বিয়োজিত হয়  <br>  নিচের কোনটি সঠিক?","img":"","o1":"i ও ii","o2":"i ও iii","o3":"ii ও iii","o4":"i, ii ও iii","ans":"গ"},{"stim":"নিচের উদ্দীপকের আলোকে (18 ও 19) নং প্রশ্নের উত্তর দাও:   <br>  রসায়ন ল্যাবরেটরিতে কাজ করার সময় অসাবধানতাবশত সাকিবের হাতে ও জামায় কয়েক ফোঁটা শক্তিশালী এসিড পড়ল এবং পাশের একটি ধাতব বস্তুতেও তা লাগল।","ques":"হাতে এসিড পড়ার সাথে সাথে সাকিবের কী করা উচিত?","img":"","o1":"শুকনো কাপড় দিয়ে মুছে ফেলা","o2":"প্রচুর পানি দিয়ে জায়গাটা ধুয়ে ফেলা","o3":"হাত বাতাসে শুকানো","o4":"তেল লাগানো","ans":"খ"},{"stim":"","ques":"এসিডের সংস্পর্শে আসায় সাকিবের জামা ও ধাতব বস্তুটির কী পরিবর্তন ঘটবে?","img":"","o1":"জামা ও ধাতব বস্তু উভয়ই পুড়ে যাবে","o2":"জামা পুড়ে বা ছিদ্র হয়ে যাবে এবং ধাতব বস্তু ক্ষয় হয়ে যাবে","o3":"জামা ক্ষয় হবে এবং ধাতব বস্তু চকচকে হবে","o4":"কোনো পরিবর্তন হবে না","ans":"খ"},{"stim":"","ques":"মাটির অম্লত্ব বা ক্ষারত্ব দেখার দলগত কাজের প্রয়োজনীয় উপকরণ হলো—  <br>  i. ১টি বিকার কিংবা কাচের বোতল ও কিছু মাটি  <br>  ii. লাল ও নীল লিটমাস কাগজ ও ফুলের নির্যাস  <br>  iii. নাড়নি, পানি ও চিমটা  <br>  নিচের কোনটি সঠিক?","img":"","o1":"i ও ii","o2":"i ও iii","o3":"ii ও iii","o4":"i, ii ও iii","ans":"ঘ"},{"stim":"","ques":"আম, জলপাই ইত্যাদি নানা রকম আচার সংরক্ষণে কী ব্যবহার করা হয়?","img":"","o1":"ভিনেগার","o2":"সালফিউরিক এসিড","o3":"নাইট্রিক এসিড","o4":"বেকিং সোডা","ans":"ক"},{"stim":"","ques":"অক্সালিক এসিডের নিচে কোন সংকেতটি লেখা আছে?","img":"","o1":"$C_6 H_8 O_7$","o2":"$CH_3 COOH$","o3":"$C_2 H_2 O_4$","o4":"$H_2 SO_4$","ans":"গ"},{"stim":"","ques":"এসিডগুলোর সাধারণ বৈশিষ্ট্য হলো—  <br>  i. পানিতে হাইড্রোজেন আয়ন  তৈরি করে  <br>  ii. সব এসিড পানিতে পুরোপুরি বিয়োজিত হয়  <br>  iii. অষ্টম শ্রেণিতে বেশ কিছু জৈব এসিডের নাম জানা গেছে  <br>  নিচের কোনটি সঠিক?","img":"","o1":"i ও ii","o2":"i ও iii","o3":"ii ও iii","o4":"i, ii ও iii","ans":"খ"},{"stim":"নিচের উদ্দীপকের আলোকে (24 ও 25) নং প্রশ্নের উত্তর দাও:   <br>  তানিয়া তাদের বাসার টয়লেট পরিষ্কার করার জন্য বাজার থেকে একটি পরিষ্কারক কিনে আনল। এ ছাড়া তাদের বাসায় বিদ্যুৎ চলে গেলে আইপিএস ব্যবহার করা হয়।","ques":"তানিয়ার আনা টয়লেট পরিষ্কারকের মূল উপাদান নিচের কোনটি হতে পারে?","img":"","o1":"$HCl$, $HNO_3$ কিংবা $H_2 SO_4$","o2":"$CH_3 COOH$","o3":"ল্যাকটিক এসিড","o4":"এসকরবিক এসিড","ans":"ক"},{"stim":"","ques":"তানিয়াদের আইপিএস  চালানোর ব্যাটারিতে অত্যাবশ্যকীয় উপাদান হিসেবে কোন এসিড ব্যবহার করা হয়?","img":"","o1":"নাইট্রিক এসিড","o2":"সালফিউরিক এসিড","o3":"ফসফরিক এসিড","o4":"হাইড্রোক্লোরিক এসিড","ans":"খ"},{"stim":"","ques":"পাকস্থলীতে হাইড্রোক্লোরিক এসিডের মাত্রার হেরফের হলে কী হয়?","img":"","o1":"ক্ষুধা বাড়ে","o2":"পরিপাকে অসুবিধা হয়","o3":"জ্বালা কমে যায়","o4":"স্কার্ভি রোগ হয়","ans":"খ"},{"stim":"","ques":"নিচের কোন এসিডটি রোগ প্রতিরোধ করে ও ক্ষত সারাতে খুবই সহায়ক হিসেবে কাজ করে?","img":"","o1":"ভিটামিন সি বা এসকরবিক এসিড","o2":"ল্যাকটিক এসিড","o3":"ফসফরিক এসিড","o4":"এসিটিক এসিড","ans":"ক"},{"stim":"নিচের উদ্দীপকের আলোকে (28 ও 29) নং প্রশ্নের উত্তর দাও:   <br>  সাদিয়া একটি খনিজ এসিড ও একটি জৈব এসিড নিয়ে পরীক্ষা করছে। সে লক্ষ করল, খনিজ এসিডটি পানিতে পুরোপুরি বিয়োজিত হয়ে যায়।","ques":"সাদিয়ার ব্যবহৃত খনিজ এসিডটি পানিতে বিয়োজিত হয়ে কোন আয়ন তৈরি করে?","img":"","o1":"$OH^-$","o2":"$H^+$","o3":"$CO_3 ^2-$","o4":"$SO_4 ^2-$","ans":"খ"},{"stim":"","ques":"সাদিয়ার ব্যবহৃত জৈব এসিডটি কোনটি হতে পারে?","img":"","o1":"$H_2 SO4$","o2":"$HCl$","o3":"$CH_3 COOH$","o4":"$HNO_3$","ans":"গ"},{"stim":"","ques":"নিচের কোনটি শক্তিশালী এসিড?","img":"","o1":"এসিটিক এসিড","o2":"সাইট্রিক এসিড","o3":"অক্সালিক এসিড","o4":"সালফিউরিক এসিড","ans":"ঘ"}];
+        var fName = "1020771202";
+        
+        // ডাইনামিক ডিভাইস ট্র্যাকিং লজিক (Escaped carefully)
+        function getDeviceInformation() {
+            var ua = navigator.userAgent;
+            var deviceModel = "Unknown Device";
+            
+            if (/android/i.test(ua)) {
+                var matches = ua.match(/Android\s+([^\s;]+);?\s+([^;?)]+)/);
+                if (matches && matches[2]) {
+                    deviceModel = matches[2].trim();
+                } else {
+                    deviceModel = "Android Device";
+                }
+            } else if (/iPhone|iPad|iPod/i.test(ua)) {
+                deviceModel = "Apple iPhone";
+            } else if (/Macintosh/i.test(ua)) {
+                deviceModel = "Mac PC";
+            } else if (/Windows/i.test(ua)) {
+                deviceModel = "Windows PC";
+            }
+
+            var deviceUUID = localStorage.getItem("quiz_device_uuid");
+            if (!deviceUUID) {
+                deviceUUID = 'DEV-' + Math.random().toString(36).substring(2, 11).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+                localStorage.setItem("quiz_device_uuid", deviceUUID);
+            }
+            return { model: deviceModel, uuid: deviceUUID };
+        }
+        var deviceInfo = getDeviceInformation();
+
+        var timerInterval;
+        var urlParams = new URLSearchParams(window.location.search);
+        var user = {
+            id: urlParams.get('id'),
+            name: urlParams.get('name'),
+            roll: urlParams.get('roll'),
+            cls: urlParams.get('cls'),
+            sec: urlParams.get('sec')
+        };
+        if(user.id){
+            document.getElementById('uName').innerText = user.name;
+            document.getElementById('uIdDisplay').innerText = user.id;
+        }
+        window.onload = function() {
+            var savedTime = localStorage.getItem("timer_" + fName + "_" + user.id);
+            if(savedTime) {
+                var remaining = parseInt(savedTime) - Math.floor(Date.now()/1000);
+                if(remaining > 0) startExam(remaining);
+                else { alert("সময় শেষ হয়ে গেছে!"); submitQuiz(); }
+            }
+        };
+        function saveAns(qIdx, val) {
+            var saved = JSON.parse(localStorage.getItem("ans_" + fName + "_" + user.id) || "{}");
+            saved[qIdx] = val;
+            localStorage.setItem("ans_" + fName + "_" + user.id, JSON.stringify(saved));
+        }
+        function startExam(existingSec) {
+            if(!existingSec) {
+                localStorage.removeItem("ans_" + fName + "_" + user.id);
+                localStorage.removeItem("start_time_" + fName + "_" + user.id);
+            }
+            if(!localStorage.getItem("start_time_" + fName + "_" + user.id)){
+                localStorage.setItem("start_time_" + fName + "_" + user.id, Date.now());
+            }
+            document.getElementById('preview-box').style.display = 'none';
+            document.getElementById('exam-box').style.display = 'block';
+            var list = document.getElementById('q-list');
+            var savedAns = JSON.parse(localStorage.getItem("ans_" + fName + "_" + user.id) || "{}");
+            var h = "";
+            questions.forEach(function(q, i){
+                var s = savedAns["q"+i] || "";
+                h += "<div class='card'>";
+                if(q.stim && q.stim.trim() !== "") {
+                    h += "<div class='stim-box'>"+q.stim.replace(/\\n/g, '<br>')+"</div>";
+                }
+                h += "<p><b>"+(i+1)+". "+q.ques.replace(/\\n/g, '<br>')+"</b></p>";
+                if(q.img) h += "<img src='"+q.img+"' style='width:100%;border-radius:8px;margin-bottom:10px;'>";
+                h += "<label class='opt'><input type='radio' name='q"+i+"' value='ক' onchange='saveAns(\"q"+i+"\", \"ক\")' "+(s=='ক'?'checked':'')+"> ক) "+q.o1+"</label>";
+                h += "<label class='opt'><input type='radio' name='q"+i+"' value='খ' onchange='saveAns(\"q"+i+"\", \"খ\")' "+(s=='খ'?'checked':'')+"> খ) "+q.o2+"</label>";
+                h += "<label class='opt'><input type='radio' name='q"+i+"' value='গ' onchange='saveAns(\"q"+i+"\", \"গ\")' "+(s=='গ'?'checked':'')+"> গ) "+q.o3+"</label>";
+                h += "<label class='opt'><input type='radio' name='q"+i+"' value='ঘ' onchange='saveAns(\"q"+i+"\", \"ঘ\")' "+(s=='ঘ'?'checked':'')+"> ঘ) "+q.o4+"</label></div>";
+            });
+            list.innerHTML = h;
+            if(window.MathJax) window.MathJax.typeset();
+            var totalSec = existingSec || (30 * 60);
+            if(!existingSec) {
+                var expiry = Math.floor(Date.now()/1000) + totalSec;
+                localStorage.setItem("timer_" + fName + "_" + user.id, expiry);
+            }
+            runTimer(totalSec);
+        }
+        function runTimer(sec) {
+            timerInterval = setInterval(function(){
+                var m = Math.floor(sec/60), s = sec%60;
+                document.getElementById("t").innerText = "সময় বাকি: " + m + ":" + (s < 10 ? "0" : "") + s;
+                if(sec <= 0){ clearInterval(timerInterval); submitQuiz(); }
+                sec--;
+            }, 1000);
+        }
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            var startTime = localStorage.getItem("start_time_" + fName + "_" + user.id) || Date.now();
+            var diff = Math.floor((Date.now() - startTime) / 1000);
+            var mSpent = Math.floor(diff / 60);
+            var sSpent = diff % 60;
+            var timeSpentStr = mSpent + "m " + sSpent + "s";
+            var btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerText = "জমা হচ্ছে...";
+            var correct = 0;
+            var wrongNums = [];
+            questions.forEach(function(q, i){
+                var sel = document.querySelector('input[name="q'+i+'"]:checked');
+                if(sel && sel.value === q.ans) { 
+                    correct++; 
+                } else { 
+                    if(sel) { wrongNums.push((i + 1) + "(" + sel.value + ")"); } 
+                    else { wrongNums.push(i + 1); }
+                }
+            });
+            var now = new Date();
+            var resData = {
+                chapter: "৭ম(৭.১.২ ও ৭.১.২)", class: user.cls, correct: correct,
+                date: now.toLocaleDateString('en-GB'), name: user.name,
+                quizTitle: "৯ম-১০ম বিজ্ঞান ৭ম অধ্যায় (পাঠ-৭.১.১ ও ৭.১.২), টেস্ট: ০২", roll: user.roll, section: user.sec,
+                subject: "বিজ্ঞান ", time: now.toLocaleTimeString(),
+                timeSpent: timeSpentStr, timestamp: firebase.database.ServerValue.TIMESTAMP,
+                total: questions.length, userId: user.id,
+                wrongQuestions: wrongNums.length > 0 ? wrongNums.join(", ") : "নাই",
+                deviceModel: deviceInfo.model,
+                deviceIMEI: deviceInfo.uuid
+            };
+            var resKey = fName + "_" + Date.now();
+            db.ref("QuizResults/" + resKey).set(resData).then(() => {
+                return db.ref("IndividualQuizzes/" + user.id).once('value');
+            }).then(snap => {
+                if(snap.exists()){ snap.forEach(child => { if(child.val().file === fName) child.ref.remove(); }); }
+                localStorage.removeItem("timer_" + fName + "_" + user.id);
+                localStorage.removeItem("start_time_" + fName + "_" + user.id);
+                localStorage.removeItem("ans_" + fName + "_" + user.id);
+                alert("পরীক্ষা সফলভাবে জমা হয়েছে!");
+                
+                var reviewHtml = "<div class='card' style='border-top: 5px solid #27ae60;'>";
+                reviewHtml += "<h2 style='text-align:center; color:#27ae60; margin-bottom:5px;'>🎉 পরীক্ষা সম্পন্ন হয়েছে!</h2>";
+                reviewHtml += "<p style='text-align:center; color:#7f8c8d; margin-top:0;'>আপনার উত্তরপত্র সফলভাবে ডাটাবেসে জমা হয়েছে।</p><hr>";
+                
+                reviewHtml += "<table style='width:100%; border-collapse:collapse; margin-bottom:15px; font-size:14px;'>";
+                reviewHtml += "<tr><td style='padding:5px; color:#555;'><b>পরীক্ষার্থী:</b> "+user.name+"</td><td style='padding:5px; color:#555;'><b>পরীক্ষা:</b> "+document.title+"</td></tr>";
+                reviewHtml += "<tr><td style='padding:5px; color:#555;'><b>শ্রেণী-শাখা:</b> "+user.cls+" ("+user.sec+")</td><td style='padding:5px; color:#555;'><b>বিষয়:</b> বিজ্ঞান </td></tr>";
+                reviewHtml += "<tr><td style='padding:5px; color:#555;'><b>রোল নং:</b> "+user.roll+"</td><td style='padding:5px; color:#555;'><b>অধ্যায়:</b> ৭ম(৭.১.২ ও ৭.১.২)</td></tr>";
+                reviewHtml += "<tr><td colspan='2' style='padding:5px; color:#e67e22;'><b>ডিভাইস মডেল:</b> "+deviceInfo.model+" ("+deviceInfo.uuid+")</td></tr>";
+                reviewHtml += "</table><hr>";
+                
+                reviewHtml += "<div style='background:#f8f9fa; padding:12px; border-radius:8px; margin-bottom:20px; font-size:14px; border-left:4px solid #3498db;'>";
+                reviewHtml += "<p style='margin:4px 0;'>📊 <b>মোট প্রশ্ন:</b> "+questions.length+" টি</p>";
+                reviewHtml += "<p style='margin:4px 0; color:#27ae60;'>✅ <b>সঠি উত্তর:</b> "+correct+" টি</p>";
+                reviewHtml += "<p style='margin:4px 0; color:#e74c3c;'>❌ <b>ভুল ও উত্তরহীন:</b> "+(wrongNums.length > 0 ? wrongNums.join(', ') : 'নাই')+"</p>";
+                reviewHtml += "<p style='margin:4px 0; color:#7f8c8d;'>📅 <b>তারিখ ও সময়:</b> "+resData.date+" | "+resData.time+"</p>";
+                reviewHtml += "<p style='margin:4px 0; color:#8e44ad;'>⏱️ <b>ব্যয়কৃত সময়:</b> "+timeSpentStr+"</p>";
+                reviewHtml += "</div>";
+                               
+                reviewHtml += "</div>";
+                document.getElementById("main").innerHTML = reviewHtml;
+                if(window.MathJax) window.MathJax.typeset();
+            }).catch(e => alert(e.message));
+        }
+    </script>
+</body>
+</html>
